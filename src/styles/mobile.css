@@ -13,18 +13,19 @@
 /* ═══ Mobile ═════════════════════════════════════════ */
 @media (max-width: 767px) {
   .rail { display: none; }
-  .main { margin-left: 0; padding-bottom: 64px; }
+  :root { --top-h: calc(64px + var(--sat)); --nav-h: calc(60px + var(--sab)); --chrome: calc(var(--top-h) + var(--nav-h)); }
+  .main { margin-left: 0; padding-bottom: calc(64px + var(--sab)); padding-right: 0; }
 
-  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; position: sticky; top: 0; z-index: 30; background: var(--bg); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; height: var(--top-h); padding: var(--sat) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); position: sticky; top: 0; z-index: 30; background: var(--bg); }
   .topbar .logo-text { font-size: 18px; }
-  .menu-btn { font-size: 20px; width: 36px; height: 36px; }
-  .menu-drop { position: absolute; top: 100%; left: 0; right: 0; background: var(--panel); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; padding: 8px; animation: fade .15s ease; }
+  .menu-btn { font-size: 22px; width: 44px; height: 44px; margin-right: -10px; display: grid; place-items: center; }
+  .menu-drop { position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100dvh - var(--chrome)); overflow-y: auto; background: var(--panel); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; padding: 8px; animation: fade .15s ease; }
   .menu-drop a { padding: 12px; border-radius: 10px; font-size: 15px; display: flex; gap: 12px; }
   .menu-drop a.on { background: #1c1e25; font-weight: 700; }
 
   .bottomnav {
-    display: flex; position: fixed; bottom: 0; left: 0; right: 0; height: 60px; z-index: 30;
-    background: rgba(11,12,15,.95); backdrop-filter: blur(8px); border-top: 1px solid var(--line);
+    display: flex; position: fixed; bottom: 0; left: 0; right: 0; height: var(--nav-h); padding: 0 env(safe-area-inset-right) var(--sab) env(safe-area-inset-left); z-index: 30;
+    background: rgba(11,12,15,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--line);
     justify-content: space-around; align-items: center; font-size: 20px; color: #9a9eab;
   }
   .bottomnav a { width: 44px; height: 44px; display: grid; place-items: center; }
@@ -70,9 +71,9 @@
   .empty { padding: 40px 16px; }
 
   /* Project post: full screen */
-  .modal-root { display: block; overflow-y: auto; background: var(--bg); }
+  .modal-root { display: block; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); padding-bottom: var(--sab); }
   .modal-root .dim, .modal-root .arrow { display: none; }
-  .modal-root .close { position: fixed; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%; background: rgba(0,0,0,.6); font-size: 20px; }
+  .modal-root .close { position: fixed; top: calc(10px + var(--sat)); right: 10px; width: 40px; height: 40px; display: grid; place-items: center; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-radius: 50%; background: rgba(0,0,0,.6); font-size: 20px; }
   .modal, .modal.static { width: 100%; height: auto; border-radius: 0; animation: none; }
   .post { flex-direction: column; height: auto; }
   .post .media { width: 100%; aspect-ratio: 1; height: auto; }
@@ -97,7 +98,7 @@
   .next { margin: 20px 16px 0; flex-direction: column; align-items: flex-start; }
 
   /* Story viewers go edge to edge */
-  .stage-page { height: calc(100dvh - 60px - 64px); min-height: 0; }
+  .stage-page { height: calc(100vh - var(--chrome)); height: calc(100dvh - var(--chrome)); min-height: 0; }
   .cs-stage, .sk-stage { padding: 0; display: block; }
   .card-wrap { height: 100%; }
   .story-card { --sh: 100%; width: 100%; height: 100%; border-radius: 0; }
@@ -120,7 +121,7 @@
   .banner { flex-direction: column; align-items: flex-start; }
 
   /* Messages */
-  .msg-page { flex-direction: column; overflow: visible; height: auto; min-height: calc(100dvh - 124px); }
+  .msg-page { flex-direction: column; overflow: visible; height: auto; min-height: calc(100dvh - var(--chrome)); }
   .msg-page.has-chat .list, .msg-page .chat-empty { display: none; }
   .ch-back { display: grid; place-items: center; }
   .msgs .quick { padding-left: 36px; }
@@ -130,12 +131,12 @@
   .msg-page .req { padding: 12px 16px; }
   .msg-page .th { padding: 10px 16px; }
   .msg-page .th .i { width: 52px; height: 52px; font-size: 20px; }
-  .chat { min-height: calc(100dvh - 124px); }
+  .chat { min-height: calc(100dvh - var(--chrome)); }
   .ch { padding: 12px 16px; }
   .msgs { padding: 16px; overflow: visible; }
   .m { max-width: 85%; }
   .form .r { flex-direction: column; }
-  .compose { margin: 0 16px 16px; position: sticky; bottom: 70px; background: var(--bg); }
+  .compose { margin: 0 12px 12px; position: sticky; bottom: calc(var(--nav-h) + 10px); background: var(--bg); z-index: 4; }
 
   /* Résumé */
   .resume { padding: 6px 12px 30px; }
@@ -145,4 +146,82 @@
   .paper .ph h1 { font-size: 30px; }
   .paper .ph .ct { text-align: left; }
   .paper .cols { grid-template-columns: 1fr; gap: 10px; }
+}
+
+/* ═══ iPhone polish ═════════════════════════════════ */
+@media (max-width: 767px) {
+  /* iOS zooms into any field under 16px: keep form text at 16px */
+  input, select, textarea,
+  .compose input, .f input, .f select, .f textarea { font-size: 16px !important; }
+
+  /* While typing, the keyboard covers the bottom of the screen: drop the tab bar */
+  body:has(input:focus, textarea:focus, select:focus) .bottomnav { display: none; }
+  body:has(input:focus, textarea:focus, select:focus) .main { padding-bottom: 0; }
+  .msg-page:has(.compose input:focus) .compose { bottom: 8px; }
+
+  /* Comfortable tap targets */
+  .post-nav a, .ch .ics a, .ch-back { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
+  .ch .ics a { justify-content: center; }
+  .act .ic button, .act .ic a { min-width: 40px; min-height: 40px; display: inline-grid; place-items: center; }
+
+  /* Highlights row scrolls sideways with snap and room at the end */
+  .hl { scroll-snap-type: x proximity; scroll-padding: 0 16px; -webkit-overflow-scrolling: touch; }
+  .hl > * { scroll-snap-align: start; }
+  .hl::after { content: ''; flex: 0 0 2px; }
+
+  /* Story cards: scrollable text fades out instead of being clipped */
+  .cs-body, .sk-body {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+    padding-bottom: 24px;
+  }
+  .cs-body h3 { font-size: clamp(22px, 7vw, 30px); }
+  .cs-body p { font-size: 14px; }
+  .cs-stage .acts { bottom: 56px; }
+  .story-card .cap { bottom: 16px; }
+}
+
+/* Small iPhones (SE, mini) */
+@media (max-width: 380px) {
+  .phead { column-gap: 14px; }
+  .phead .ph-av { width: 76px !important; height: 76px !important; }
+  .ph-btns .btn { font-size: 12px; }
+  .cs-body { left: 16px; right: 58px; top: 76px; }
+  .cs-stage .acts { right: 8px; gap: 10px; }
+  .cs-stage .a { font-size: 9px; }
+  .cs-stage .a div { width: 36px; height: 36px; font-size: 15px; margin-bottom: 3px; }
+  .sk-body { left: 16px; right: 16px; }
+  .m { max-width: 88%; }
+}
+
+/* Short screens (SE, landscape phones): compact story heroes */
+@media (max-width: 767px) and (max-height: 760px) {
+  .sk-body { top: 74px; gap: 18px; }
+  .sk-hero { padding-top: 0; }
+  .sk-hero .atom { width: 84px; height: 84px; font-size: 48px; margin-bottom: 8px; }
+  .sk-hero h2 { font-size: 30px; }
+  .cs-body { top: 76px; }
+}
+
+/* Phones in landscape get the desktop rail: tighten it so it fits */
+@media (min-width: 768px) and (max-height: 520px) {
+  .rail { padding-top: 16px; padding-bottom: 12px; gap: 2px; }
+  .logo { padding-bottom: 12px; }
+  .nav { padding: 8px 12px; }
+  .rail .foot { display: none; }
+  .msg-page .list .hd { padding-top: 16px; }
+  .msg-page .foot2 { display: none; }
+}
+
+/* Chat on phones */
+@media (max-width: 767px) {
+  .compose { box-shadow: 0 0 0 12px var(--bg); }
+  .compose input { min-width: 0; }
+  .ch .who { flex: 1; }
+  .ch .who p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .msgs .intro .ring { width: 64px !important; height: 64px !important; }
+  .msgs .intro .av { font-size: 19px !important; }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .msgs .intro { display: none; }
 }

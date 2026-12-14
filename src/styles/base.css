@@ -9,18 +9,22 @@
   --pink: #ff6ad5;
   --mono: 'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace;
   --sans: Inter, 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --rail: 244px;
+  --rail: calc(244px + env(safe-area-inset-left));
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--bg); }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -80,7 +84,8 @@ ul { list-style: none; }
 .rail {
   position: fixed; left: 0; top: 0; bottom: 0; width: var(--rail); z-index: 20;
   border-right: 1px solid var(--line); background: var(--bg);
-  padding: 32px 18px; display: flex; flex-direction: column; gap: 6px;
+  padding: 32px 18px 32px calc(18px + env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 6px;
+  overflow-y: auto; scrollbar-width: none;
 }
 .logo { padding: 0 12px 28px; }
 .logo-text { font: 700 20px var(--mono); letter-spacing: -.5px; color: var(--text); }
@@ -98,7 +103,7 @@ ul { list-style: none; }
 }
 .nav.on .ic { background: var(--text); color: var(--bg); border-color: var(--text); }
 .rail .foot { margin-top: auto; font-size: 12px; color: var(--muted); padding: 12px; line-height: 1.6; }
-.main { margin-left: var(--rail); min-height: 100vh; }
+.main { margin-left: var(--rail); min-height: 100vh; min-height: 100dvh; padding-right: env(safe-area-inset-right); }
 
 .topbar, .bottomnav { display: none; }
 
@@ -108,7 +113,7 @@ ul { list-style: none; }
 .skeleton { background: linear-gradient(90deg, #121318, #1a1c22, #121318); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 
-.stage-page { position: relative; min-height: 100vh; height: 100vh; overflow: hidden; }
+.stage-page { position: relative; min-height: 100vh; height: 100vh; height: 100dvh; overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

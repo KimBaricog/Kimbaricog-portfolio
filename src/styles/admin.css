@@ -1,5 +1,5 @@
 /* ═══ Admin ═══════════════════════════════════════════ */
-.adm-center { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.adm-center { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
 .adm-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 30px; width: min(520px, 100%); display: flex; flex-direction: column; gap: 14px; }
 .adm-card h1 { font-size: 22px; letter-spacing: -.3px; }
 .adm-card p, .adm-card li { font-size: 14px; color: #c9ccd5; line-height: 1.6; }
@@ -22,7 +22,7 @@ code { font: 500 .9em var(--mono); background: #1c1e25; border: 1px solid var(--
 .adm-msg { font-size: 13px; padding: 10px 14px; border-radius: 10px; background: rgba(184,255,92,.08); border: 1px solid rgba(184,255,92,.25); color: var(--accent); margin-bottom: 14px; }
 .adm-msg.err { background: rgba(255,90,110,.08); border-color: rgba(255,90,110,.3); color: #ff8a9a; }
 
-.adm-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 18px; padding: 14px 28px; border-bottom: 1px solid var(--line); background: rgba(11,12,15,.92); backdrop-filter: blur(8px); }
+.adm-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 18px; padding: 14px 28px; border-bottom: 1px solid var(--line); background: rgba(11,12,15,.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .adm-top .logo { padding: 0; }
 .adm-tag { font: 700 10px var(--mono); letter-spacing: 1.2px; padding: 3px 7px; border-radius: 5px; background: var(--pink); color: #0b0c0f; }
 .adm-top nav { display: flex; gap: 4px; margin-left: 18px; }
