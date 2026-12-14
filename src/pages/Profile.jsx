@@ -54,7 +54,7 @@ export default function Profile() {
           <span className="verified" title="That's me"><I.check strokeWidth={3.5} /></span>
         </div>
         <div className="ph-btns">
-          <Link className="btn pri" to="/messages">Hire me</Link>
+          <Link className="btn pri" to="/messages?topic=project">Hire me</Link>
           <Link className="btn" to="/messages?topic=question">Message</Link>
           <Link className="btn" to="/resume">Résumé</Link>
         </div>

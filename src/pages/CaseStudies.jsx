@@ -20,7 +20,7 @@ export default function CaseStudies() {
           <h1>{profile.handle}</h1>
           <p>Case studies: how each project went from problem to shipped.</p>
         </div>
-        <Link className="btn pri" to="/messages">Hire me</Link>
+        <Link className="btn pri" to="/messages?topic=project">Hire me</Link>
       </div>
       <ProfileTabs active="cases" />
       <div className="intro">

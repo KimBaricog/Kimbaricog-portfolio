@@ -115,7 +115,7 @@ export default function Skills() {
 
             {s.cta && (
               <div className="sec">
-                <Link className="btn pri" to="/messages">Start a project <I.arrowRight /></Link>
+                <Link className="btn pri" to="/messages?topic=project">Start a project <I.arrowRight /></Link>
               </div>
             )}
           </div>

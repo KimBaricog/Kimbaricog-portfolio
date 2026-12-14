@@ -121,12 +121,16 @@
 
   /* Messages */
   .msg-page { flex-direction: column; overflow: visible; height: auto; min-height: calc(100dvh - 124px); }
-  .msg-page .list { width: 100%; border-right: 0; border-bottom: 1px solid var(--line); }
-  .msg-page .list .hd, .msg-page .foot2 { display: none; }
+  .msg-page.has-chat .list, .msg-page .chat-empty { display: none; }
+  .ch-back { display: grid; place-items: center; }
+  .msgs .quick { padding-left: 36px; }
+  .msg-page .list { width: 100%; border-right: 0; flex: 1; }
+  .msg-page .list .hd { padding: 8px 16px 14px; }
+  .msg-page .foot2 { display: none; }
   .msg-page .req { padding: 12px 16px; }
-  .msg-page .th { padding: 8px 16px; }
-  .msg-page .th .i { width: 40px; height: 40px; font-size: 16px; }
-  .chat { min-height: 70vh; }
+  .msg-page .th { padding: 10px 16px; }
+  .msg-page .th .i { width: 52px; height: 52px; font-size: 20px; }
+  .chat { min-height: calc(100dvh - 124px); }
   .ch { padding: 12px 16px; }
   .msgs { padding: 16px; overflow: visible; }
   .m { max-width: 85%; }

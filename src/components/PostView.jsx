@@ -86,7 +86,7 @@ export default function PostView({ project, index, total }) {
         <div className="act">
           <div className="ic">
             <button aria-label="Like" aria-pressed={liked} className={liked ? 'liked' : ''} onClick={() => setLiked((l) => !l)}><I.heart fill={liked ? 'currentColor' : 'none'} /></button>
-            <Link to="/messages" aria-label="Message about this project"><I.comment /></Link>
+            <Link to={`/messages?topic=question&about=${encodeURIComponent(project.title)}`} aria-label="Message about this project"><I.comment /></Link>
             <button aria-label="Share" onClick={() => { share(project); setCopied(true); setTimeout(() => setCopied(false), 1500) }}><I.share /></button>
             {copied && <span className="copied">link copied</span>}
           </div>

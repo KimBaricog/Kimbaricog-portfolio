@@ -18,7 +18,7 @@ export default function About() {
             <div><I.work aria-hidden />{profile.role}, {profile.years} years</div>
             <div><I.mail aria-hidden /><a href={`mailto:${profile.email}`}>{profile.email}</a></div>
           </div>
-          <Link className="btn pri" to="/messages">Start a project</Link>
+          <Link className="btn pri" to="/messages?topic=project">Start a project</Link>
         </div>
 
         <div className="card">
@@ -68,7 +68,7 @@ export default function About() {
           <h3>Have a project in mind?</h3>
           <p>Tell me about it — I usually reply within a day.</p>
         </div>
-        <Link className="btn pri" to="/messages">Send a message <I.arrowRight /></Link>
+        <Link className="btn pri" to="/messages?topic=project">Send a message <I.arrowRight /></Link>
       </div>
     </div>
   )

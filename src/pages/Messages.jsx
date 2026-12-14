@@ -36,75 +36,118 @@ const TOPICS = {
 
 const emptyForm = { name: '', email: '', budget: profile.budgets[1], timeline: profile.timelines[1], body: '' }
 
+// Every conversation starts with my greeting waiting as an unread message, like a new DM.
+const newConvo = (k) => ({
+  thread: [{
+    from: 'k',
+    text: k === 'email' ? `You can email me any time at ${profile.email}. I usually reply within a day.` : TOPICS[k].greet,
+  }],
+  stage: k === 'email' ? 'email' : 'chips',
+  picked: null,
+  form: emptyForm,
+  read: false,
+})
+
+const STORE = 'kim.chats.v1'
+const loadConvos = () => {
+  const fresh = Object.fromEntries(Object.keys(TOPICS).map((k) => [k, newConvo(k)]))
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(STORE) || 'null')
+    if (saved) for (const k of Object.keys(fresh)) if (saved[k]?.thread) fresh[k] = saved[k]
+  } catch { /* ignore broken storage */ }
+  return fresh
+}
+
+const preview = (c) => {
+  const last = c.thread[c.thread.length - 1]
+  if (c.stage === 'sent') return 'Message sent'
+  if (!last) return ''
+  return last.from === 'y' ? `You: ${last.text}` : last.text
+}
+
 export default function Messages() {
   const [params, setParams] = useSearchParams()
-  const topicKey = TOPICS[params.get('topic')] ? params.get('topic') : 'project'
+  const active = TOPICS[params.get('topic')] ? params.get('topic') : null
   const about = params.get('about')
-  const topic = TOPICS[topicKey]
 
-  const [thread, setThread] = useState([])
-  const [stage, setStage] = useState('chips') // chips → form → sent
-  const [picked, setPicked] = useState(null)
-  const [typing, setTyping] = useState(false)
+  const [convos, setConvos] = useState(loadConvos)
+  const [typing, setTyping] = useState({})
   const [draft, setDraft] = useState('')
-  const [form, setForm] = useState(emptyForm)
   const [sending, setSending] = useState(false)
   const [err, setErr] = useState('')
+  const [copied, setCopied] = useState(false)
   const endRef = useRef(null)
+  const inputRef = useRef(null)
   const timers = useRef([])
+  const activeRef = useRef(active)
+  activeRef.current = active
 
-  const later = (fn, ms) => timers.current.push(setTimeout(fn, ms))
-  const kimSays = (text, then) => {
-    setTyping(true)
-    later(() => {
-      setTyping(false)
-      setThread((t) => [...t, { from: 'k', text }])
-      then?.()
-    }, 700)
-  }
+  const patch = (k, fn) => setConvos((all) => ({ ...all, [k]: { ...all[k], ...fn(all[k]) } }))
 
-  // Restart the scripted chat when the topic changes
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
+  useEffect(() => { sessionStorage.setItem(STORE, JSON.stringify(convos)) }, [convos])
+
+  // Opening a chat marks it read; links like "Ask me about React" tailor an untouched chat.
   useEffect(() => {
-    timers.current.forEach(clearTimeout)
-    timers.current = []
-    setThread([])
-    setStage('chips')
-    setPicked(null)
-    setForm({ ...emptyForm, body: about ? `About ${about}: ` : '' })
     setErr('')
-    if (topicKey === 'email') {
-      setThread([{ from: 'k', text: `You can email me any time at ${profile.email} — I usually reply within a day.` }])
-      setStage('email')
-    } else {
-      kimSays(about && topicKey === 'question' ? `Ask away — what do you want to know about ${about}?` : topic.greet)
-    }
-    return () => timers.current.forEach(clearTimeout)
+    setDraft('')
+    if (!active) return
+    patch(active, (c) => {
+      const p = { read: true }
+      if (about && c.stage === 'chips' && c.thread.length === 1) {
+        if (active === 'question') p.thread = [{ from: 'k', text: `Ask away! What do you want to know about ${about}?` }]
+        p.form = { ...c.form, body: `About ${about}: ` }
+      }
+      return p
+    })
+    if (window.matchMedia('(min-width: 768px)').matches) inputRef.current?.focus()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [topicKey, about])
+  }, [active, about])
+
+  const convo = active ? convos[active] : null
+  const topic = active ? TOPICS[active] : null
+  const isTyping = active && typing[active]
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
-  }, [thread, typing, stage])
+  }, [convo?.thread.length, convo?.stage, isTyping])
+
+  const kimSays = (k, text, extra) => {
+    setTyping((t) => ({ ...t, [k]: true }))
+    timers.current.push(setTimeout(() => {
+      setTyping((t) => ({ ...t, [k]: false }))
+      patch(k, (c) => ({ thread: [...c.thread, { from: 'k', text }], read: activeRef.current === k, ...extra }))
+    }, 800))
+  }
 
   const answer = (text) => {
-    if (!text.trim()) return
-    setThread((t) => [...t, { from: 'y', text }])
-    if (stage === 'chips') {
-      setPicked(text)
-      if (topicKey === 'question') setForm((f) => ({ ...f, body: (f.body ? f.body : '') + text }))
-      kimSays(topic.followUp, () => setStage('form'))
-    }
+    if (!text.trim() || !active) return
+    const k = active
+    const wasChips = convo.stage === 'chips'
+    patch(k, (c) => ({
+      thread: [...c.thread, { from: 'y', text }],
+      ...(wasChips && {
+        picked: text,
+        stage: 'waiting',
+        form: k === 'question' ? { ...c.form, body: c.form.body + text } : c.form,
+      }),
+    }))
+    if (wasChips) kimSays(k, TOPICS[k].followUp, { stage: 'form' })
   }
 
   const sendDraft = (e) => {
     e.preventDefault()
-    if (stage === 'sent' || stage === 'email') return
+    if (convo?.stage !== 'chips') return
     answer(draft)
     setDraft('')
   }
 
+  const setField = (f) => (e) => patch(active, (c) => ({ form: { ...c.form, [f]: e.target.value } }))
+
   const submit = async (e) => {
     e.preventDefault()
+    const k = active
+    const { form, picked, thread } = convo
     setErr('')
     if (!form.name.trim() || !/^\S+@\S+\.\S+$/.test(form.email)) {
       setErr('Please add your name and a valid email.')
@@ -124,7 +167,7 @@ export default function Messages() {
       const { error } = await supabase.from('messages').insert(payload)
       setSending(false)
       if (error) {
-        setErr("Couldn't send right now — please email me directly instead.")
+        setErr("Couldn't send right now. Please email me directly instead.")
         return
       }
     } else {
@@ -137,105 +180,149 @@ export default function Messages() {
         '',
         payload.body,
         '',
-        `— ${payload.name} (${payload.email})`,
+        `${payload.name} (${payload.email})`,
       ].filter((l) => l !== null && l !== undefined && l !== false)
       window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(payload.topic)}&body=${encodeURIComponent(lines.join('\n'))}`
     }
-    setStage('sent')
-    kimSays(`Got it, ${form.name.split(' ')[0]}! I'll reply to ${form.email} within a day.`)
+    patch(k, () => ({ stage: 'sent' }))
+    kimSays(k, `Got it, ${form.name.split(' ')[0]}! I'll reply to ${form.email} within a day.`)
   }
 
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
-  const pickTopic = (k) => setParams(k === 'project' ? {} : { topic: k })
+  const restart = () => patch(active, () => ({ ...newConvo(active), read: true }))
+  const open = (k) => setParams({ topic: k })
+  const close = () => setParams({})
+  const unread = Object.values(convos).filter((c) => !c.read).length
 
   return (
-    <div className="stage-page msg-page">
+    <div className={`stage-page msg-page${active ? ' has-chat' : ''}`}>
       <div className="list">
-        <div className="hd"><h2>{profile.handle}</h2><I.compose aria-hidden className="hd-ic" /></div>
-        <div className="req">Start a conversation <span>Pick one</span></div>
-        {Object.entries(TOPICS).map(([k, t]) => (
-          <button key={k} className={`th${k === topicKey ? ' on' : ''}`} onClick={() => pickTopic(k)}>
-            <div className="i" style={{ background: t.bg, color: t.color }}><t.icon /></div>
-            <div><b>{t.title}</b><p>{t.sub}</p></div>
-            {k === topicKey && <span className="u" />}
-          </button>
-        ))}
+        <div className="hd">
+          <h2>{profile.handle}</h2>
+          <button className="hd-btn" onClick={() => open('project')} aria-label="New message"><I.compose className="hd-ic" /></button>
+        </div>
+        <div className="req">Messages {unread > 0 && <span>{unread} new</span>}</div>
+        <div className="rows">
+          {Object.entries(TOPICS).map(([k, t]) => {
+            const c = convos[k]
+            return (
+              <button key={k} className={`th${k === active ? ' on' : ''}${c.read ? '' : ' unread'}`} onClick={() => open(k)}>
+                <div className="i" style={{ background: t.bg, color: t.color }}><t.icon /></div>
+                <div className="tx">
+                  <b>{t.title}</b>
+                  <p>{typing[k] ? <em>typing…</em> : preview(c)}</p>
+                </div>
+                {!c.read && <span className="u" aria-label="Unread" />}
+              </button>
+            )
+          })}
+        </div>
         <div className="foot2">Messages go straight to my inbox.<br /><b>Usually replies within a day.</b></div>
       </div>
 
-      <div className="chat">
-        <div className="ch">
-          <Avatar size={46} />
-          <div><b>{profile.name}</b><p><span className="now-dot" />Active · {topic.title}</p></div>
-          <div className="ics"><a href={`mailto:${profile.email}`} aria-label="Email"><I.mail /></a></div>
+      {!convo ? (
+        <div className="chat-empty">
+          <div className="ce-ic"><I.messages strokeWidth={1.4} /></div>
+          <h3>Your messages</h3>
+          <p>Pick a conversation to talk about a project, ask a question or reach out about a role.</p>
+          <button className="btn pri" onClick={() => open('project')}>Send message</button>
         </div>
+      ) : (
+        <div className="chat" key={active}>
+          <div className="ch">
+            <button className="ch-back" onClick={close} aria-label="Back to messages"><I.prev /></button>
+            <Avatar size={44} />
+            <div className="who"><b>{profile.name}</b><p><span className="now-dot" />Active now · {topic.title}</p></div>
+            <div className="ics"><a href={`mailto:${profile.email}`} aria-label="Email"><I.mail /></a></div>
+          </div>
 
-        <div className="msgs" aria-live="polite">
-          <div className="day">TODAY</div>
-          {thread.map((m, i) => (
-            <div key={i} className={`m ${m.from}`}>{m.text}</div>
-          ))}
-
-          {stage === 'chips' && topic.chips?.length > 0 && thread.length > 0 && !typing && (
-            <div className="quick">
-              {topic.chips.map((c) => (
-                <button key={c} className="q" onClick={() => answer(c)}>{c}</button>
-              ))}
+          <div className="msgs" aria-live="polite">
+            <div className="intro">
+              <Avatar size={84} />
+              <b>{profile.name}</b>
+              <span>{profile.handle} · {topic.title}</span>
             </div>
-          )}
-
-          {stage === 'email' && (
-            <div className="quick">
-              <a className="q sel" href={`mailto:${profile.email}`}>Open email app</a>
-              <button className="q" onClick={() => navigator.clipboard?.writeText(profile.email)}>Copy address</button>
-            </div>
-          )}
-
-          {(stage === 'form' || stage === 'sent') && (
-            <form className="form" onSubmit={submit}>
-              <fieldset disabled={stage === 'sent' || sending}>
-                <div className="r">
-                  <label className="f"><small>YOUR NAME</small><input value={form.name} onChange={set('name')} placeholder="Your name" autoComplete="name" required /></label>
-                  <label className="f"><small>EMAIL</small><input type="email" value={form.email} onChange={set('email')} placeholder="you@email.com" autoComplete="email" required /></label>
+            <div className="day">TODAY</div>
+            {convo.thread.map((m, i) => {
+              const next = convo.thread[i + 1]
+              const tail = !next || next.from !== m.from
+              return (
+                <div key={i} className={`mrow ${m.from}${tail ? ' tail' : ''}`}>
+                  {m.from === 'k' && (tail ? <Avatar size={28} /> : <span className="av-sp" />)}
+                  <div className={`m ${m.from}`}>{m.text}</div>
                 </div>
-                {topic.budget && (
+              )
+            })}
+
+            {convo.stage === 'chips' && topic.chips?.length > 0 && !isTyping && (
+              <div className="quick">
+                {topic.chips.map((c) => (
+                  <button key={c} className="q" onClick={() => answer(c)}>{c}</button>
+                ))}
+              </div>
+            )}
+
+            {convo.stage === 'email' && (
+              <div className="quick">
+                <a className="q sel" href={`mailto:${profile.email}`}>Open email app</a>
+                <button className="q" onClick={() => { navigator.clipboard?.writeText(profile.email); setCopied(true); setTimeout(() => setCopied(false), 1500) }}>
+                  {copied ? 'Copied' : 'Copy address'}
+                </button>
+              </div>
+            )}
+
+            {(convo.stage === 'form' || convo.stage === 'sent') && (
+              <form className="form" onSubmit={submit}>
+                <fieldset disabled={convo.stage === 'sent' || sending}>
                   <div className="r">
-                    <label className="f"><small>BUDGET RANGE</small>
-                      <select value={form.budget} onChange={set('budget')}>{profile.budgets.map((b) => <option key={b}>{b}</option>)}</select>
-                    </label>
-                    <label className="f"><small>TIMELINE</small>
-                      <select value={form.timeline} onChange={set('timeline')}>{profile.timelines.map((b) => <option key={b}>{b}</option>)}</select>
+                    <label className="f"><small>YOUR NAME</small><input value={convo.form.name} onChange={setField('name')} placeholder="Your name" autoComplete="name" required /></label>
+                    <label className="f"><small>EMAIL</small><input type="email" value={convo.form.email} onChange={setField('email')} placeholder="you@email.com" autoComplete="email" required /></label>
+                  </div>
+                  {topic.budget && (
+                    <div className="r">
+                      <label className="f"><small>BUDGET RANGE</small>
+                        <select value={convo.form.budget} onChange={setField('budget')}>{profile.budgets.map((b) => <option key={b}>{b}</option>)}</select>
+                      </label>
+                      <label className="f"><small>TIMELINE</small>
+                        <select value={convo.form.timeline} onChange={setField('timeline')}>{profile.timelines.map((b) => <option key={b}>{b}</option>)}</select>
+                      </label>
+                    </div>
+                  )}
+                  <div className="r">
+                    <label className="f"><small>{active === 'question' ? 'YOUR QUESTION' : 'ANYTHING ELSE?'}</small>
+                      <textarea rows={3} value={convo.form.body} onChange={setField('body')} placeholder={topic.budget ? 'Links, references, must-have features…' : 'A few details…'} />
                     </label>
                   </div>
-                )}
-                <div className="r">
-                  <label className="f"><small>{topicKey === 'question' ? 'YOUR QUESTION' : 'ANYTHING ELSE?'}</small>
-                    <textarea rows={3} value={form.body} onChange={set('body')} placeholder={topic.budget ? 'Links, references, must-have features…' : 'A few details…'} />
-                  </label>
-                </div>
-                {topic.budget && <div className="note">Projects start with a <b>50% deposit</b>, the rest on launch.</div>}
-                {err && <div className="err">{err}</div>}
-                {stage === 'form' && <button className="btn pri send-btn" type="submit">{sending ? 'Sending…' : <>Send <I.send /></>}</button>}
-              </fieldset>
-            </form>
-          )}
+                  {topic.budget && <div className="note">Projects start with a <b>50% deposit</b>, the rest on launch.</div>}
+                  {err && <div className="err">{err}</div>}
+                  {convo.stage === 'form' && <button className="btn pri send-btn" type="submit">{sending ? 'Sending…' : <>Send <I.send /></>}</button>}
+                </fieldset>
+              </form>
+            )}
 
-          {typing && <div className="typing" aria-label="Kim is typing"><i /><i /><i /></div>}
-          <div ref={endRef} />
+            {convo.stage === 'sent' && !isTyping && (
+              <div className="quick"><button className="q" onClick={restart}>Start a new message</button></div>
+            )}
+
+            {isTyping && (
+              <div className="mrow k tail"><Avatar size={28} /><div className="typing" aria-label="Kim is typing"><i /><i /><i /></div></div>
+            )}
+            <div ref={endRef} />
+          </div>
+
+          <form className="compose" onSubmit={sendDraft}>
+            <I.smile aria-hidden className="cmp-ic" />
+            <input
+              ref={inputRef}
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              placeholder={convo.stage === 'sent' ? 'Message sent' : convo.stage === 'email' ? 'Use the buttons above to email me' : convo.stage === 'chips' ? 'Message…' : 'Fill in the card above to send'}
+              disabled={convo.stage !== 'chips'}
+              aria-label="Message"
+            />
+            <button className="send" type="submit" disabled={convo.stage !== 'chips' || !draft.trim()}>Send</button>
+          </form>
         </div>
-
-        <form className="compose" onSubmit={sendDraft}>
-          <I.smile aria-hidden className="cmp-ic" />
-          <input
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            placeholder={stage === 'sent' ? 'Message sent' : stage === 'form' ? 'Fill in the card above to send' : 'Message…'}
-            disabled={stage !== 'chips'}
-            aria-label="Message"
-          />
-          <button className="send" type="submit" disabled={stage !== 'chips' || !draft.trim()}>Send</button>
-        </form>
-      </div>
+      )}
     </div>
   )
 }

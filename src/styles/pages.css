@@ -268,3 +268,38 @@
 @media print {
   .paper { padding: 36px 40px; }
 }
+
+/* Messenger inbox */
+.msg-page .list .rows { overflow-y: auto; flex: 1; min-height: 0; }
+.msg-page .hd-btn { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; transition: background .15s; }
+.msg-page .hd-btn:hover { background: #1a1c22; }
+.msg-page .hd-btn:hover .hd-ic { color: var(--text); }
+.msg-page .req span { color: var(--accent2); font-weight: 600; }
+.msg-page .th .tx { flex: 1; min-width: 0; }
+.msg-page .th p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msg-page .th p em { font-style: normal; color: var(--accent2); }
+.msg-page .th.unread b { font-weight: 700; }
+.msg-page .th.unread p { color: var(--text); font-weight: 600; }
+.msg-page .list .foot2 { margin-top: 0; }
+.chat-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; gap: 6px; }
+.chat-empty .ce-ic { width: 96px; height: 96px; border-radius: 50%; border: 2px solid #e6e8ee; display: grid; place-items: center; font-size: 46px; margin-bottom: 14px; }
+.chat-empty h3 { font-size: 20px; font-weight: 600; }
+.chat-empty p { font-size: 14px; color: var(--muted); max-width: 320px; margin-bottom: 16px; }
+.chat { animation: fade .2s ease; min-height: 0; }
+.ch .who { min-width: 0; }
+.ch-back { display: none; font-size: 26px; margin-left: -6px; color: var(--text); }
+.ch .now-dot { margin-right: 6px; }
+.msgs .intro { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 0 18px; }
+.msgs .intro .ring { margin-bottom: 8px; }
+.msgs .intro b { font-size: 17px; }
+.msgs .intro span { font-size: 13px; color: var(--muted); }
+.mrow { display: flex; align-items: flex-end; gap: 8px; }
+.mrow.y { justify-content: flex-end; }
+.mrow.tail { margin-bottom: 6px; }
+.mrow .av-sp { width: 28px; flex: none; }
+.mrow .ring { flex: none; }
+.mrow .m { align-self: auto; }
+.mrow.k:not(.tail) .m { border-bottom-left-radius: 6px; }
+.mrow.y:not(.tail) .m { border-bottom-right-radius: 6px; }
+.msgs .quick { padding-left: 36px; }
+.msgs .form { margin-left: 36px; width: min(440px, calc(100% - 36px)); }
