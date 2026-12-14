@@ -1,0 +1,104 @@
+/* Built-in CSS cover art. Each is drawn on a 300×300 artboard and scaled by <Scaled>. */
+.scaled { position: absolute; inset: 0; overflow: hidden; }
+.scaled-in { position: absolute; left: 0; top: 0; width: 300px; height: 300px; transform-origin: 0 0; }
+.cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.art { position: absolute; inset: 0; overflow: hidden; font-family: var(--sans); }
+.a-bar { height: 14px; display: flex; gap: 4px; align-items: center; padding: 0 7px; }
+.a-bar i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.35); }
+.a-win { position: absolute; border-radius: 8px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+
+/* CSULends */
+.art-csulends { background: linear-gradient(150deg, #0f3d2e, #0a2219); }
+.art-csulends .a-win { left: 12%; top: 13%; width: 76%; height: 50%; background: #f6f4ee; }
+.art-csulends .a-bar { background: #e8e4da; }
+.art-csulends .a-bar i { background: #bdb5a3; }
+.art-csulends .a-hd { margin: 10px 12px; font: 800 15px var(--sans); color: #0f3d2e; display: flex; justify-content: space-between; align-items: center; }
+.art-csulends .a-hd em { font-style: normal; color: #e0a526; }
+.art-csulends .a-hd small { font: 600 5px var(--sans); color: #6b6556; display: flex; gap: 7px; }
+.art-csulends .a-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 0 12px; }
+.art-csulends .a-it { background: #fff; border: 1px solid #e4dfd2; border-radius: 6px; padding: 6px; }
+.art-csulends .a-ph { height: 38px; border-radius: 4px; margin-bottom: 5px; }
+.art-csulends .a-l { height: 5px; width: 70%; background: #d6d0c1; border-radius: 3px; margin-bottom: 3px; }
+.art-csulends .a-l2 { height: 3px; width: 45%; background: #e7e2d6; border-radius: 2px; margin-bottom: 4px; }
+.art-csulends .a-ok { font: 700 7px var(--mono); color: #1b7a52; white-space: nowrap; }
+.art-csulends .a-bt { margin-top: 4px; padding: 3px; text-align: center; border-radius: 3px; background: #0f3d2e; color: #fff; font: 700 5px var(--sans); }
+.art-csulends .a-bt.off { background: #cfc8b8; color: #6b6556; }
+/* detail version used in the post modal */
+.art-csulends.detail .a-win { left: 6%; width: 88%; height: auto; top: 50%; transform: translateY(-52%); padding-bottom: 12px; }
+.art-csulends.detail .a-hd { font-size: 17px; margin: 12px 14px 10px; }
+.art-csulends.detail .a-grid { margin: 0 14px; gap: 7px; }
+.art-csulends.detail .a-ph { height: 52px; }
+.art-csulends.detail .a-ok { font-size: 5.5px; }
+
+/* Tonaldo FC */
+.art-tonaldo { background: #070707; }
+.art-tonaldo .a-stripes { position: absolute; inset: 0; background: repeating-linear-gradient(115deg, transparent 0 38px, rgba(212,175,55,.07) 38px 76px); }
+.art-tonaldo .a-crest {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: 120px; height: 140px;
+  background: linear-gradient(#e7c65a, #a8841f); clip-path: polygon(50% 0, 100% 14%, 92% 70%, 50% 100%, 8% 70%, 0 14%);
+  display: grid; place-items: center;
+}
+.art-tonaldo .a-crest div {
+  width: 104px; height: 122px; background: #0d0d0d; clip-path: polygon(50% 0, 100% 14%, 92% 70%, 50% 100%, 8% 70%, 0 14%);
+  display: grid; place-items: center; font: 900 30px var(--sans); color: #e7c65a; letter-spacing: -1px;
+}
+.art-tonaldo .a-nav { position: absolute; top: 14px; left: 16px; right: 60px; display: flex; gap: 10px; }
+.art-tonaldo .a-nav i { height: 4px; width: 26px; background: #3a3423; border-radius: 2px; }
+
+/* Upliving */
+.art-upliving { background: linear-gradient(160deg, #e9f5f1, #cde8e1); }
+.art-upliving .a-blob { position: absolute; width: 160px; height: 160px; background: #b6ded3; left: -40px; bottom: -50px; border-radius: 50%; filter: blur(2px); }
+.art-upliving .a-win { left: 14%; top: 16%; width: 72%; height: 60%; background: #fff; }
+.art-upliving .a-bar { background: #f1f5f4; }
+.art-upliving .a-bar i { background: #c4d4cf; }
+.art-upliving .a-hero { margin: 14px 14px 0; font: 800 16px var(--sans); color: #1d4b45; line-height: 1.15; }
+.art-upliving .a-hero em { font-style: normal; color: #ef8b5b; }
+.art-upliving .a-p { height: 5px; background: #dbe7e4; border-radius: 3px; margin: 7px 14px 0; }
+.art-upliving .a-cta { display: inline-block; margin: 10px 14px; padding: 6px 12px; border-radius: 20px; background: #1d4b45; color: #fff; font: 700 8px var(--sans); }
+.art-upliving .a-pic { position: absolute; right: 12px; bottom: 56px; width: 70px; height: 58px; border-radius: 10px; background: linear-gradient(135deg, #ffcfae, #ef8b5b); }
+
+/* This portfolio */
+.art-portfolio { background: radial-gradient(circle at 70% 20%, #1d2a12, #0b0c0f 65%); }
+.art-portfolio .a-mini { position: absolute; left: 16%; top: 15%; width: 68%; padding: 16px; border-radius: 12px; background: #121318; border: 1px solid #23252d; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+.art-portfolio .a-mr { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.art-portfolio .a-mr i { display: block; height: 7px; border-radius: 4px; background: #3a3d48; margin: 5px 0; }
+.art-portfolio .a-ring { width: 46px; height: 46px; padding: 3px; border-radius: 50%; background: conic-gradient(from 200deg, #b8ff5c, #4fd1ff, #ff6ad5, #b8ff5c); flex: none; }
+.art-portfolio .a-ring > div { background: #0b0c0f; border-radius: 50%; padding: 2px; height: 100%; }
+.art-portfolio .a-ring > div > div { height: 100%; border-radius: 50%; display: grid; place-items: center; font: 800 12px var(--sans); color: #0b0c0f; background: radial-gradient(circle at 30% 25%, #e9ffd0, #b8ff5c 45%, #6fd3a8); }
+.art-portfolio .a-mg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.art-portfolio .a-mg b { aspect-ratio: 1; border-radius: 3px; background: #23252d; }
+.art-portfolio .a-mg b:nth-child(1) { background: #0f3d2e; }
+.art-portfolio .a-mg b:nth-child(2) { background: #2a2410; }
+.art-portfolio .a-mg b:nth-child(3) { background: #cde8e1; }
+.art-portfolio .a-mg b:nth-child(4) { background: #b8ff5c; }
+.art-portfolio .a-mg b:nth-child(5) { background: #fffaf0; }
+.art-portfolio .a-mg b:nth-child(6) { background: #1b2330; }
+
+/* Student Tools Hub */
+.art-studenttools { background: #fffaf0; }
+.art-studenttools .a-hdr { position: absolute; top: 18px; left: 18px; font: 900 22px var(--sans); color: #222; letter-spacing: -.8px; line-height: 1; }
+.art-studenttools .a-hdr em { font-style: normal; background: #ffe14d; padding: 0 4px; }
+.art-studenttools .a-cards { position: absolute; top: 70px; left: 18px; right: 18px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+.art-studenttools .a-c { border: 2px solid #222; border-radius: 8px; padding: 8px; background: #fff; box-shadow: 3px 3px 0 #222; }
+.art-studenttools .a-c i { display: block; width: 20px; height: 20px; border-radius: 5px; margin-bottom: 6px; }
+.art-studenttools .a-c s { display: block; height: 5px; width: 75%; background: #ddd; border-radius: 3px; text-decoration: none; }
+
+/* Web Game Engine */
+.art-gameengine { background: #0d1117; perspective: 600px; }
+.art-gameengine .a-gridbg { position: absolute; inset: 0; background-image: linear-gradient(#1b2330 1px, transparent 1px), linear-gradient(90deg, #1b2330 1px, transparent 1px); background-size: 22px 22px; }
+.art-gameengine .a-cube {
+  position: absolute; left: 50%; top: 42%; width: 90px; height: 90px;
+  transform: translate(-50%, -50%) rotateX(55deg) rotateZ(45deg);
+  background: linear-gradient(135deg, #b8ff5c, #4fd1ff);
+  box-shadow: -14px 14px 0 #2d6b4a, -28px 28px 40px rgba(0,0,0,.5);
+}
+.art-gameengine .a-code { position: absolute; left: 16px; top: 16px; font: 500 9px/1.6 var(--mono); color: #6b7690; }
+.art-gameengine .a-code b { color: #ff6ad5; font-weight: 500; }
+.art-gameengine .a-code u { color: #b8ff5c; text-decoration: none; }
+
+/* Generic (no art, no images) */
+.art-generic { display: grid; place-items: center; }
+.art-generic .a-mark { width: 120px; height: 120px; border-radius: 28px; border: 3px solid; display: grid; place-items: center; font: 900 40px var(--sans); letter-spacing: -1.5px; transform: translateY(-14px); }
+
+/* In the post view the art is fitted inside the panel, which carries the gradient */
+.scaled.contain .art:not(.art-studenttools):not(.art-upliving) { background: transparent !important; }

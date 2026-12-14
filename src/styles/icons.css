@@ -1,0 +1,76 @@
+/* ═══ SVG icons: sized to 1em, so they follow the font-size ═══ */
+svg { flex: none; vertical-align: -0.14em; }
+.btn svg { font-size: 15px; }
+.now-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: 6px; vertical-align: 1px; }
+
+/* Shell */
+.nav svg.ic { font-size: 22px; width: auto; height: auto; border: 0; border-radius: 0; background: none !important; color: inherit !important; }
+.nav { color: #b7bbc6; }
+.nav.on { color: var(--text); background: #15161b; }
+.menu-btn { display: grid; place-items: center; font-size: 22px; }
+.menu-drop a { align-items: center; }
+.menu-drop a svg { font-size: 18px; }
+.bottomnav a { font-size: 24px; }
+
+/* Profile */
+.verified svg { font-size: 11px; vertical-align: 0; }
+.ph-bio .bio a.mail { display: inline-flex; align-items: center; gap: 6px; }
+.h .c div { font-size: 28px; }
+.ptabs a svg { font-size: 14px; }
+
+/* Tiles */
+.tile .pin { font-size: 13px; color: #fff; }
+.tile .ov .s a, .tile .ov .s span { display: inline-flex; align-items: center; gap: 5px; }
+.tile .ov .s svg { font-size: 16px; }
+
+/* Post */
+.modal-root .close { display: grid; place-items: center; font-size: 30px; }
+.modal-root .arrow { font-size: 20px; }
+.m-ar { display: grid; place-items: center; font-size: 18px; }
+.side .top .more { font-size: 20px; display: grid; }
+.side .act .ic { font-size: 24px; }
+.side .act .ic button, .side .act .ic a { display: grid; place-items: center; transition: transform .15s, color .15s; }
+.side .act .ic button:hover, .side .act .ic a:hover { transform: scale(1.1); }
+.side .act .ic .liked { color: var(--pink); }
+.side .cm .ico { font-size: 15px; color: #c6cad4; }
+.post-nav a { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Case studies */
+.reel .play { display: inline-flex; align-items: center; gap: 5px; }
+.reel .play svg { font-size: 10px; }
+.next a, .empty a { display: inline-flex; align-items: center; gap: 4px; }
+.cs-stage .back { display: inline-flex; align-items: center; gap: 4px; }
+.tap { font-size: 20px; }
+.story-card .who .x { font-size: 16px; display: grid; place-items: center; }
+.cs-body .arrow-d { font-size: 16px; display: flex; justify-content: center; }
+.cs-body .points li { align-items: flex-start; }
+.cs-body .points .pt-ic { font-size: 16px; margin-top: 2px; }
+.cs-stage .a div { font-size: 19px; }
+
+/* Skills */
+.sk-stage .top-x { font-size: 28px; display: grid; }
+.sk-hero .atom { font-size: 76px; }
+.sk-hero .atom svg { filter: drop-shadow(0 0 22px currentColor); }
+.peek .pic { font-size: 24px; }
+.sk-body .use .go { display: inline-flex; align-items: center; gap: 2px; }
+
+/* About */
+.about .facts > div { align-items: center; }
+.about .facts svg { font-size: 16px; color: var(--muted); width: 18px; }
+.about .now i { display: flex; align-items: center; }
+
+/* Messages */
+.msg-page .th .i { font-size: 22px; }
+.msg-page .hd-ic { font-size: 20px; color: var(--muted); }
+.ch .ics a { font-size: 20px; display: grid; }
+.ch p { display: flex; align-items: center; }
+.compose .cmp-ic { font-size: 18px; }
+
+/* Admin */
+.icon svg { font-size: 15px; }
+.img-bts button { display: grid; place-items: center; font-size: 13px; }
+.img.drop { gap: 6px; }
+.img.drop span { display: block; }
+.adm-badges .tag { display: inline-flex; align-items: center; gap: 4px; }
+.adm-badges .tag svg { font-size: 11px; }
+.linkish, .adm-user a { display: inline-flex; align-items: center; gap: 4px; }
