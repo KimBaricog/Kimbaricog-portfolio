@@ -15,7 +15,7 @@ const Admin = lazy(() => import('./pages/admin/Admin'))
 import { Link } from 'react-router-dom'
 
 const TITLES = {
-  '/': 'Kim Baricog — Web Developer',
+  '/': 'Kim Baricog · Web Developer',
   '/case-studies': 'Case studies · kim.dev',
   '/skills': 'Skills · kim.dev',
   '/about': 'About · kim.dev',

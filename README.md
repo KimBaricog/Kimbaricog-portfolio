@@ -44,3 +44,13 @@ Without Supabase keys the site runs on the starter data in `src/data/projects.js
 3. In Supabase **Authentication → URL Configuration**, set the Site URL to your Vercel domain so password-reset links work.
 
 `vercel.json` already rewrites every route to `index.html`, so links like `/project/csulends` work when opened directly.
+
+## Link previews
+
+When the site link is shared in Messenger, iMessage, Discord, LinkedIn, WhatsApp or X, it shows a
+preview card (`public/og-image.jpg`, 1200×630) with your name, role and project covers.
+
+- On Vercel the image address is filled in automatically from the production domain.
+- With a custom domain, set `VITE_SITE_URL=https://your-domain.com` in Vercel's environment variables and redeploy.
+- After changing the card, refresh cached previews with the
+  [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) ("Scrape Again").
