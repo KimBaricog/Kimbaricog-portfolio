@@ -50,7 +50,7 @@ Without Supabase keys the site runs on the starter data in `src/data/projects.js
 When the site link is shared in Messenger, iMessage, Discord, LinkedIn, WhatsApp or X, it shows a
 preview card (`public/og-image.jpg`, 1200×630) with your name, role and project covers.
 
-- On Vercel the image address is filled in automatically from the production domain.
-- With a custom domain, set `VITE_SITE_URL=https://your-domain.com` in Vercel's environment variables and redeploy.
+- Links point to https://www.kimbaricog.online (set in `vite.config.js`).
+- To use a different address, set `VITE_SITE_URL` in Vercel's environment variables and redeploy.
 - After changing the card, refresh cached previews with the
   [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) ("Scrape Again").

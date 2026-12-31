@@ -4,7 +4,7 @@ export const profile = {
   initials: 'KB',
   avatar: '', // put a photo in /public (e.g. "/me.jpg") to replace the KB initials
   handle: 'kimbaricog.dev',
-  domain: 'kimbaricog.dev',
+  domain: 'kimbaricog.online',
   role: 'Web Developer',
   school: 'BS Computer Science @ Caraga State University',
   schoolShort: 'BS CS @ Caraga State University',
