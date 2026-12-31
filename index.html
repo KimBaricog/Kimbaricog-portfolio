@@ -12,6 +12,17 @@
     <meta name="description" content="I build fast, clean web apps with React, Supabase and Node.js. See my projects and case studies, or start a project with me." />
     <meta name="author" content="Kim Baricog" />
     <meta name="theme-color" content="#0b0c0f" />
+    <script>
+      // Apply the saved theme, or the device's, before anything draws (no flash)
+      (function () {
+        var t
+        try { t = localStorage.getItem('theme') } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        document.documentElement.dataset.theme = t
+        var m = document.querySelector('meta[name="theme-color"]')
+        if (m) m.setAttribute('content', t === 'light' ? '#f5f6f8' : '#0b0c0f')
+      })()
+    </script>
     <link rel="canonical" href="%SITE_URL%/" />
 
     <!-- Link preview card (Facebook, Messenger, iMessage, Discord, LinkedIn, WhatsApp) -->

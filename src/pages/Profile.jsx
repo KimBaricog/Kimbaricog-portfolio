@@ -30,7 +30,7 @@ export function Highlights() {
       {skills.map((s) => (
         <Link key={s.id} to={`/skills/${s.id}`} className="h">
           <div className="c">
-            <div style={{ color: s.color }}><SkillIcon name={s.icon} /></div>
+            <div className="hl-ic" style={{ '--c': s.color, '--c-light': s.colorLight || s.color }}><SkillIcon name={s.icon} /></div>
           </div>
           {s.name}
         </Link>

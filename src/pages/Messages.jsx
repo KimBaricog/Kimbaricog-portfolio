@@ -7,7 +7,7 @@ import { I } from '../components/icons'
 
 const TOPICS = {
   project: {
-    icon: I.skills, color: 'var(--accent)', bg: 'rgba(184,255,92,.15)',
+    icon: I.skills, color: 'var(--accent-ink)', bg: 'rgba(132,204,22,.16)',
     title: 'Start a project', sub: 'Websites, web apps, redesigns',
     greet: 'Hey! Thanks for stopping by. What are you looking to build?',
     chips: ['New website', 'Web app', 'Redesign', 'Something else'],
@@ -15,21 +15,21 @@ const TOPICS = {
     budget: true,
   },
   question: {
-    icon: I.question, color: 'var(--accent2)', bg: 'rgba(79,209,255,.13)',
+    icon: I.question, color: 'var(--accent2-ink)', bg: 'rgba(79,209,255,.15)',
     title: 'Quick question', sub: 'Ask anything about my work',
     greet: 'Sure! Type your question below.',
     chips: [],
     followUp: 'Good question! Leave your name and email so I can reply properly:',
   },
   collab: {
-    icon: I.handshake, color: 'var(--pink)', bg: 'rgba(255,106,213,.13)',
+    icon: I.handshake, color: 'var(--pink-ink)', bg: 'rgba(255,106,213,.14)',
     title: 'Collab or hiring', sub: 'Teams, internships, roles',
     greet: 'Hi! What kind of opportunity is it?',
     chips: ['Team project', 'Internship', 'Job role', 'Something else'],
     followUp: "Sounds great. Tell me a bit more and I'll get back to you:",
   },
   email: {
-    icon: I.mail, color: 'var(--text)', bg: '#1c1e25',
+    icon: I.mail, color: 'var(--text)', bg: 'var(--surface)',
     title: 'Email me directly', sub: profile.email,
   },
 }

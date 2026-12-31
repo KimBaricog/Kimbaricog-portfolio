@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { profile } from '../data/profile'
 import Avatar from './Avatar'
 import { I } from './icons'
+import ThemeToggle from './ThemeToggle'
 
 export const NAV = [
   { to: '/', icon: I.projects, label: 'Projects', match: (p) => p === '/' || p.startsWith('/project') },
@@ -40,6 +41,7 @@ export default function Layout({ children }) {
             )
           })}
         </nav>
+        <ThemeToggle label className="nav" />
         <div className="foot">
           <span className="dot" />Open for freelance
           <br />
@@ -49,9 +51,12 @@ export default function Layout({ children }) {
 
       <header className="topbar">
         <Link to="/" className="logo-sm"><Logo /></Link>
-        <button className="menu-btn" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
-          {menu ? <I.close /> : <I.menu />}
-        </button>
+        <div className="top-acts">
+          <ThemeToggle className="top-theme" />
+          <button className="menu-btn" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
+            {menu ? <I.close /> : <I.menu />}
+          </button>
+        </div>
         {menu && (
           <nav className="menu-drop">
             {NAV.map((n) => (

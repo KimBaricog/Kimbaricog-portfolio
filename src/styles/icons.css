@@ -5,8 +5,8 @@ svg { flex: none; vertical-align: -0.14em; }
 
 /* Shell */
 .nav svg.ic { font-size: 22px; width: auto; height: auto; border: 0; border-radius: 0; background: none !important; color: inherit !important; }
-.nav { color: #b7bbc6; }
-.nav.on { color: var(--text); background: #15161b; }
+.nav { color: var(--text-3); }
+.nav.on { color: var(--text); background: var(--hover); }
 .menu-btn { display: grid; place-items: center; font-size: 22px; }
 .menu-drop a { align-items: center; }
 .menu-drop a svg { font-size: 18px; }
@@ -31,8 +31,8 @@ svg { flex: none; vertical-align: -0.14em; }
 .side .act .ic { font-size: 24px; }
 .side .act .ic button, .side .act .ic a { display: grid; place-items: center; transition: transform .15s, color .15s; }
 .side .act .ic button:hover, .side .act .ic a:hover { transform: scale(1.1); }
-.side .act .ic .liked { color: var(--pink); }
-.side .cm .ico { font-size: 15px; color: #c6cad4; }
+.side .act .ic .liked { color: var(--pink-ink); }
+.side .cm .ico { font-size: 15px; color: var(--text-2); }
 .post-nav a { display: inline-flex; align-items: center; gap: 4px; }
 
 /* Case studies */
@@ -74,3 +74,13 @@ svg { flex: none; vertical-align: -0.14em; }
 .adm-badges .tag { display: inline-flex; align-items: center; gap: 4px; }
 .adm-badges .tag svg { font-size: 11px; }
 .linkish, .adm-user a { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Theme toggle */
+.theme-btn { display: inline-flex; align-items: center; gap: 14px; color: var(--text-3); font: inherit; }
+.theme-btn.nav { width: 100%; margin-top: 6px; text-align: left; }
+.theme-btn.nav .ic { font-size: 22px; }
+.theme-btn:hover { color: var(--text); }
+.top-acts { display: flex; align-items: center; gap: 2px; }
+.top-theme { width: 44px; height: 44px; justify-content: center; font-size: 21px; color: var(--text); }
+.hl-ic { color: var(--c); }
+[data-theme='light'] .hl-ic { color: var(--c-light); }

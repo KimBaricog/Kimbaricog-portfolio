@@ -7,6 +7,7 @@ import {
   Monitor, Database, Rocket, Palette, Layers, Cpu, CircleDot, ArrowDown, ArrowRight, ArrowUp, ArrowLeft,
   MapPin, GraduationCap, Briefcase, CircleHelp, Handshake, SquarePen, Smile, Download, Plus, RefreshCw,
   ExternalLink, ImagePlus, Trash2, Eye, Pencil, LogOut, Inbox, FolderKanban, Wrench, Copy, Bot, Send,
+  Sun, Moon,
 } from 'lucide-react'
 import { LOGOS } from './logos'
 
@@ -29,6 +30,8 @@ const brand = (icon) => {
 export const I = {
   // navigation
   projects: em(LayoutGrid),
+  sun: em(Sun),
+  moon: em(Moon),
   cases: em(Clapperboard),
   skills: em(Sparkles),
   about: em(User),
