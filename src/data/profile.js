@@ -46,13 +46,39 @@ export const profile = {
     tools: ['React', 'Supabase', 'Node.js', 'Vercel', 'GitHub', 'Vite', 'HTML / CSS', 'JavaScript', 'Claude & Codex'],
   },
 
+  // Résumé (/resume). Kept ATS-friendly: one column, standard headings, plain text.
+  // Projects come from the site (any project with "résumé bullets" set in admin).
   resume: {
-    roleLine: 'WEB DEVELOPER · REACT / SUPABASE / NODE',
+    title: 'Web Developer',
     summary:
-      'Web developer with 2 years of experience building React apps and websites, currently studying BS Computer Science at Caraga State University. Builds full-stack apps with Supabase and Node.js and deploys on Vercel. Available for freelance projects.',
-    skills: ['React', 'JavaScript', 'Supabase', 'Node.js', 'Vite', 'HTML / CSS', 'Vercel', 'Git / GitHub', 'Claude & Codex'],
-    education: { title: 'BS Computer Science', lines: ['Caraga State University', 'In progress'] },
-    experience: { title: 'Freelance Web Developer', lines: ['Independent · Present'] },
+      'Web developer with 2 years of experience building React web apps and websites, currently studying BS Computer Science at Caraga State University. Builds full-stack applications with React, Supabase and Node.js and deploys them on Vercel. Available for freelance and internship opportunities.',
+    skills: [
+      { label: 'Languages', items: ['JavaScript', 'HTML', 'CSS'] },
+      { label: 'Frontend', items: ['React', 'Vite', 'Responsive web design'] },
+      { label: 'Backend', items: ['Supabase (PostgreSQL, Auth, Storage)', 'Node.js', 'REST APIs'] },
+      { label: 'Tools', items: ['Git', 'GitHub', 'Vercel', 'AI-assisted development (Claude, Codex)'] },
+    ],
+    experience: [
+      {
+        title: 'Freelance Web Developer',
+        org: 'Self-employed',
+        location: 'Philippines (Remote)',
+        dates: '2026 - Present',
+        bullets: [
+          'Design, build and deploy websites and web apps for clients using React, Supabase and Vercel',
+          'Redesigned the Tonaldo FC football academy website and am adding an admin area so staff can update the gallery',
+          'Built a front-end prototype for Upliving, a care and community services website, from an approved mockup',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'Bachelor of Science in Computer Science',
+        school: 'Caraga State University',
+        location: 'Philippines',
+        dates: 'In progress', // e.g. 'Expected 2028'
+      },
+    ],
   },
 
   // Contact form options (₱ amounts are examples — change to your real ranges)

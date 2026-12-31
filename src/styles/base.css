@@ -177,6 +177,7 @@ ul { list-style: none; }
 
 /* Print: only the résumé paper */
 @media print {
+  /* margin 0 leaves no room for the browser's URL/date/title header and footer */
   @page { size: A4; margin: 0; }
   body, html { background: #fff !important; }
   .rail, .topbar, .bottomnav, .no-print, .skip { display: none !important; }

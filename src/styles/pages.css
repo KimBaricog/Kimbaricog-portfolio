@@ -244,29 +244,47 @@
 .resume .bar h2 { font-size: 20px; font-weight: 700; }
 .resume .bar p { font-size: 13px; color: var(--muted); margin-top: 2px; }
 .resume .bts { display: flex; gap: 8px; }
-.paper { background: #f7f6f2; color: #17181c; border-radius: 14px; padding: 52px 56px; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
-.paper .ph { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; border-bottom: 2px solid #17181c; padding-bottom: 22px; }
-.paper .ph h1 { font-size: 38px; letter-spacing: -1.2px; font-weight: 800; }
-.paper .ph .role { font: 600 13px var(--mono); color: #4a7a12; margin-top: 6px; letter-spacing: .5px; }
-.paper .ph .ct { text-align: right; font-size: 13px; line-height: 1.7; color: #3b3d44; }
-.paper .cols { display: grid; grid-template-columns: 1fr 250px; gap: 44px; margin-top: 28px; }
-.paper .s { margin-bottom: 26px; }
-.paper .s h3 { font: 700 11px var(--mono); letter-spacing: 1.6px; color: #6b6e78; margin-bottom: 12px; }
-.paper .s p { font-size: 14px; line-height: 1.6; color: #2b2d33; }
-.paper .pj { margin-bottom: 16px; }
-.paper .pj .t { display: flex; justify-content: space-between; align-items: baseline; }
-.paper .pj b { font-size: 15px; }
-.paper .pj .t span { font: 600 11px var(--mono); color: #6b6e78; }
-.paper .pj .st { font: 500 12px var(--mono); color: #4a7a12; margin: 2px 0 4px; }
-.paper .pj ul { padding-left: 16px; list-style: disc; font-size: 13px; line-height: 1.6; color: #3b3d44; }
-.paper .sk { display: flex; flex-wrap: wrap; gap: 6px; }
-.paper .sk span { font: 600 12px var(--sans); padding: 5px 9px; border-radius: 6px; background: #e9e7df; }
-.paper .ed b { display: block; font-size: 14px; }
-.paper .ed span { font-size: 13px; color: #555; line-height: 1.5; }
-.paper .qr { width: 96px; height: 96px; border-radius: 6px; padding: 6px; outline: 2px solid #17181c; outline-offset: 0; background: #f7f6f2; image-rendering: pixelated; }
-.paper .ql { font-size: 12px; color: #555; margin-top: 8px; line-height: 1.4; }
+/* ATS-friendly paper: one column, black text on white, standard fonts and sizes */
+.paper {
+  background: #fff; color: #111; border-radius: 10px; padding: 48px 56px; box-shadow: 0 30px 60px rgba(0,0,0,.5);
+  font-family: Inter, Arial, Helvetica, sans-serif; font-size: 13.5px; line-height: 1.5; max-width: 820px; margin: 0 auto;
+}
+.paper a { color: #111; text-decoration: underline; text-decoration-color: #9aa0ab; text-underline-offset: 2px; }
+.paper h1, .paper h2, .paper h3 { color: #111; letter-spacing: 0; }
+.rs-head { text-align: center; padding-bottom: 14px; border-bottom: 1.5px solid #111; }
+.rs-head h1 { font-size: 30px; font-weight: 700; line-height: 1.15; }
+.rs-title { font-size: 15px; font-weight: 600; margin-top: 4px; }
+.rs-contact { font-size: 13px; margin-top: 6px; color: #222; }
+.rs-contact .sep { color: #777; }
+.rs-sec { margin-top: 18px; }
+.rs-sec > h2 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; padding-bottom: 4px; margin-bottom: 8px; border-bottom: 1px solid #c8cbd2; }
+.rs-sec > p { color: #222; }
+.rs-skills li { margin-bottom: 3px; color: #222; }
+.rs-skills b { color: #111; }
+.rs-item { margin-bottom: 12px; break-inside: avoid; }
+.rs-item:last-child { margin-bottom: 0; }
+.rs-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.rs-row h3 { font-size: 14px; font-weight: 700; }
+.rs-org { font-weight: 500; }
+.rs-date { font-size: 13px; font-weight: 600; white-space: nowrap; color: #222; }
+.rs-sub { font-size: 13px; color: #444; margin-top: 1px; }
+.rs-item ul { list-style: disc; padding-left: 18px; margin-top: 4px; color: #222; }
+.rs-item li { margin-bottom: 2px; }
 @media print {
-  .paper { padding: 36px 40px; }
+  /* The printed page is narrow enough to hit the phone layout: undo it for paper */
+  .paper { max-width: none; padding: 14mm 16mm !important; font-size: 10pt !important; line-height: 1.38; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+  .rs-row { flex-direction: row !important; gap: 16px !important; }
+  .rs-head { padding-bottom: 10px; }
+  .rs-sec { margin-top: 12px; }
+  .rs-sec > h2 { margin-bottom: 6px; }
+  .rs-item { margin-bottom: 8px; }
+  .rs-item ul { margin-top: 2px; }
+  .rs-item li, .rs-skills li { margin-bottom: 1px; }
+  .rs-head h1 { font-size: 22pt; }
+  .rs-title { font-size: 12pt; }
+  .rs-contact, .rs-sub, .rs-date { font-size: 10pt; }
+  .rs-sec > h2, .rs-row h3 { font-size: 11pt; }
+  .paper a { text-decoration: none; }
 }
 
 /* Messenger inbox */

@@ -141,11 +141,9 @@
   /* Résumé */
   .resume { padding: 6px 12px 30px; }
   .resume .bar { flex-direction: column; align-items: flex-start; }
-  .paper { padding: 26px 22px; }
-  .paper .ph { flex-direction: column; }
-  .paper .ph h1 { font-size: 30px; }
-  .paper .ph .ct { text-align: left; }
-  .paper .cols { grid-template-columns: 1fr; gap: 10px; }
+  .paper { padding: 26px 20px; font-size: 13px; }
+  .rs-head h1 { font-size: 26px; }
+  .rs-row { flex-direction: column; gap: 0; }
 }
 
 /* ═══ iPhone polish ═════════════════════════════════ */
