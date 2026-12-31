@@ -13,14 +13,27 @@ import Resume from './pages/Resume'
 // Admin is its own chunk: only downloaded when /admin is opened
 const Admin = lazy(() => import('./pages/admin/Admin'))
 import { Link } from 'react-router-dom'
+import { useData } from './context/DataContext'
+import { pageMeta, DEFAULT_DESCRIPTION } from './lib/seo'
 
-const TITLES = {
-  '/': 'Kim Baricog · Web Developer',
-  '/case-studies': 'Case studies · kim.dev',
-  '/skills': 'Skills · kim.dev',
-  '/about': 'About · kim.dev',
-  '/messages': 'Messages · kim.dev',
-  '/resume': 'Résumé · kim.dev',
+// Keep <head> in step with the page: title, description, canonical URL and robots.
+function setHead({ title, description, canonical, robots }) {
+  document.title = title
+  const meta = (sel, attr, name) => {
+    let el = document.head.querySelector(sel)
+    if (!el) { el = document.createElement('meta'); el.setAttribute(attr, name); document.head.appendChild(el) }
+    return el
+  }
+  meta('meta[name="description"]', 'name', 'description').setAttribute('content', description)
+  meta('meta[property="og:title"]', 'property', 'og:title').setAttribute('content', title)
+  meta('meta[property="og:description"]', 'property', 'og:description').setAttribute('content', description)
+  meta('meta[property="og:url"]', 'property', 'og:url').setAttribute('content', canonical)
+  let link = document.head.querySelector('link[rel="canonical"]')
+  if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link) }
+  link.href = canonical
+  const r = document.head.querySelector('meta[name="robots"]')
+  if (robots) meta('meta[name="robots"]', 'name', 'robots').setAttribute('content', robots)
+  else r?.remove()
 }
 
 function NotFound() {
@@ -36,11 +49,24 @@ export default function App() {
   // When a project is opened from the grid, keep the grid rendered underneath the modal
   const background = location.state?.backgroundLocation
 
+  const { projects, loading } = useData()
+
   useEffect(() => {
-    const base = '/' + (location.pathname.split('/')[1] || '')
-    if (TITLES[base]) document.title = TITLES[base]
     if (!background) window.scrollTo(0, 0)
   }, [location.pathname, background])
+
+  useEffect(() => {
+    const path = location.pathname.replace(/\/+$/, '') || '/'
+    const canonical = __SITE_URL__ + (path === '/' ? '/' : path)
+    if (path.startsWith('/admin')) {
+      setHead({ title: 'kim.dev', description: DEFAULT_DESCRIPTION, canonical, robots: 'noindex, nofollow' })
+      return
+    }
+    if (loading) return
+    const meta = pageMeta(path, projects)
+    if (meta) setHead({ ...meta, canonical })
+    else setHead({ title: 'Page not found · Kim Baricog', description: DEFAULT_DESCRIPTION, canonical, robots: 'noindex' })
+  }, [location.pathname, projects, loading])
 
   if (location.pathname.startsWith('/admin')) return <Suspense fallback={null}><Admin /></Suspense>
 
